@@ -81,6 +81,10 @@ export class TimelineView {
     this.canvas.style.height = `${this.height}px`
     this.ctx = this.canvas.getContext('2d')
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    if (this.pendingFit && this.width) {
+      this.fitIfLonger(this.pendingFit)
+      this.pendingFit = null
+    }
   }
 
   loadPeaks(project) {
@@ -108,6 +112,15 @@ export class TimelineView {
   fit(length) {
     const pxPerSec = (this.width * 0.95) / Math.max(length, 1)
     this.view = { left: 0, pxPerSec: Math.min(MAX_PX_PER_SEC, Math.max(MIN_PX_PER_SEC, pxPerSec)) }
+  }
+
+  // Zoom out to show `length` seconds, only if they don't already fit.
+  fitIfLonger(length) {
+    if (!this.width) {
+      this.pendingFit = length
+      return
+    }
+    if (length * this.view.pxPerSec > this.width * 0.95) this.fit(length)
   }
 
   // Select every piece of every track's take.

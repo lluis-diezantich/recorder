@@ -202,8 +202,10 @@ export async function projectView(root, projectId) {
       playButton.disabled = true
       return
     }
+    const end = player.heardPosition()
     player.stop()
     player.seek(previous?.from ?? player.position)
+    timeline.fitIfLonger(Math.max(projectLength(state.data), end))
     playButton.disabled = false
     grid.render(state.data)
   }
@@ -371,6 +373,7 @@ export async function projectView(root, projectId) {
     ),
   )
   render()
+  timeline.fitIfLonger(projectLength(state.data))
   document.addEventListener('keydown', onKey)
   // A project with nothing recorded isn't kept (the server checks). Closing the tab only marks it, so a
   // reload, which opens it again, keeps it.

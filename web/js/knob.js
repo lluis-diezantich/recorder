@@ -1,4 +1,4 @@
-// A rotary volume knob, from tocardoida. It behaves like a range input: it has a `.value` and fires `input`
+// A rotary volume knob, from Practica. It behaves like a range input: it has a `.value` and fires `input`
 // while turning and `change` when let go. Drag up/down (Shift for fine), scroll, arrow keys; double-click resets.
 
 const SWEEP = 270
