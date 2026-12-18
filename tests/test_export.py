@@ -10,10 +10,10 @@ from typing import Any
 import numpy as np
 import pytest
 
-from overdub.export import export_runner, file_name, grid_layout, mix, plan, thumbnail
-from overdub.jobs import Job, JobCancelled, JobFailed, Jobs
-from overdub.media import SR, convert_runner, decode, read_wav, write_wav
-from overdub.store import Project, Store
+from recorder.export import export_runner, file_name, grid_layout, mix, plan, thumbnail
+from recorder.jobs import Job, JobCancelled, JobFailed, Jobs
+from recorder.media import SR, convert_runner, decode, read_wav, write_wav
+from recorder.store import Project, Store
 
 from .conftest import Client
 from .test_media import clicks, make_recording

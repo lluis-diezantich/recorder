@@ -36,7 +36,7 @@ export function checkOutput(label) {
 
 // The devices chosen on this laptop (they aren't part of a project): input and output by device id, and
 // for each input with several channels, which one to record: '1', '2'… or 'mix'.
-const CHOICES_KEY = 'overdub.devices'
+const CHOICES_KEY = 'recorder.devices'
 
 export function deviceChoices() {
   try {

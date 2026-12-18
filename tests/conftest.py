@@ -10,9 +10,9 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from overdub.jobs import Job, Jobs
-from overdub.server import App
-from overdub.store import Store, new_id
+from recorder.jobs import Job, Jobs
+from recorder.server import App
+from recorder.store import Store, new_id
 
 
 class Client:

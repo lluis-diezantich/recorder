@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from overdub.store import Store
+from recorder.store import Store
 
 from .conftest import Client, editable, track, with_track
 

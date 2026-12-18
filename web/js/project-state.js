@@ -40,7 +40,7 @@ export function newTrack(tracks) {
   }
 }
 
-export const historyKey = (projectId) => `overdub.history.${projectId}`
+export const historyKey = (projectId) => `recorder.history.${projectId}`
 
 // Holds the open project and sends changes to the server one at a time, in order.
 export class ProjectState {

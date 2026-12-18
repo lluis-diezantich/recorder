@@ -91,10 +91,10 @@ export class VideoGrid {
   draggable(el) {
     el.draggable = true
     el.addEventListener('dragstart', (e) => {
-      e.dataTransfer.setData('application/x-overdub-track', el.dataset.track)
+      e.dataTransfer.setData('application/x-recorder-track', el.dataset.track)
       e.dataTransfer.effectAllowed = 'move'
     })
-    const isTile = (e) => e.dataTransfer.types.includes('application/x-overdub-track')
+    const isTile = (e) => e.dataTransfer.types.includes('application/x-recorder-track')
     el.addEventListener('dragover', (e) => {
       if (!isTile(e)) return
       e.preventDefault()
@@ -103,7 +103,7 @@ export class VideoGrid {
     el.addEventListener('dragleave', () => el.classList.remove('drop-target'))
     el.addEventListener('drop', (e) => {
       el.classList.remove('drop-target')
-      const from = e.dataTransfer.getData('application/x-overdub-track')
+      const from = e.dataTransfer.getData('application/x-recorder-track')
       if (!from || from === el.dataset.track) return
       e.preventDefault()
       this.onSwap(from, el.dataset.track)
