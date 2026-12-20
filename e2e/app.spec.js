@@ -261,6 +261,8 @@ test('recording again on a track adds to its take', async ({ page, request }) =>
   expect(later.take).toBeTruthy()
 
   // Over part of it: only that stretch is replaced.
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Record' })).toBeEnabled()
   await recordAt(2)
   const [before, middle, after, end] = await clips()
   expect(before).toEqual({ start: 0, offset: 0, length: 2 })

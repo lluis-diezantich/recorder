@@ -74,12 +74,14 @@ export const AUDIO_CONSTRAINTS = {
   channelCount: { ideal: 2 },
 }
 
+export const VIDEO_CONSTRAINTS = { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }
+
 export async function openStream({ video = true, inputId = '' } = {}) {
   const audio = { ...AUDIO_CONSTRAINTS, ...(inputId ? { deviceId: { exact: inputId } } : {}) }
   const open = (constraints) =>
     navigator.mediaDevices.getUserMedia({
       audio: constraints,
-      video: video ? { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } } : false,
+      video: video ? VIDEO_CONSTRAINTS : false,
     })
   try {
     return await open(audio)

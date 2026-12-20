@@ -957,6 +957,35 @@ details.more summary {
   min-height: 0;
 }
 
+.camera.off .preview {
+  background: #000;
+}
+
+.camera-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+}
+
+.camera-toggle:disabled {
+  opacity: 0.4;
+}
+
+.camera-toggle .icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 .rec-badge {
   position: absolute;
   top: 10px;

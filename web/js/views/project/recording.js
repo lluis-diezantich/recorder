@@ -9,6 +9,7 @@ import {
   isInterface,
   openChosen,
   outputDevice,
+  VIDEO_CONSTRAINTS,
 } from '../../devices.js'
 import { setIcon } from '../../icons.js'
 import { preRollFor, TakeRecorder } from '../../recorder.js'
@@ -29,6 +30,7 @@ export function recordingPanel(ctx) {
   // The devices in use (from openChosen) and what was found about them.
   let devices = null
   let checks = []
+  let cameraOn = true
   const picker = devicePicker((what) => (what === 'output' ? changeOutput() : openDevices()))
 
   const preview = h('video.preview', { muted: true, autoplay: true, playsInline: true })
@@ -41,6 +43,9 @@ export function recordingPanel(ctx) {
   const badge = h('div.rec-badge', { hidden: true, role: 'status' })
   const recordButton = h('button.record.icon-button', { onclick: () => toggle(), disabled: true })
   setIcon(recordButton, 'record', 'Record (R)')
+  const cameraButton = h('button.camera-toggle', { onclick: () => setCamera(!cameraOn) })
+  setIcon(cameraButton, 'camera', 'Turn camera off')
+  const camera = h('div.camera', preview, badge, deviceStatus, cameraButton)
 
   engine.onLevel = (level) => {
     meter.style.width = `${Math.min(100, Math.sqrt(level) * 100)}%`
@@ -51,7 +56,7 @@ export function recordingPanel(ctx) {
   async function openDevices() {
     try {
       stream?.getTracks().forEach((t) => t.stop())
-      const opened = await openChosen()
+      const opened = await openChosen({ video: cameraOn })
       if (disposed) return opened.stream.getTracks().forEach((t) => t.stop())
       devices = opened
       stream = opened.stream
@@ -75,6 +80,25 @@ export function recordingPanel(ctx) {
   }
 
   let listening = false
+
+  async function setCamera(on) {
+    if (!stream || ctx.recording) return
+    if (on && !stream.getVideoTracks().length) {
+      try {
+        const video = await navigator.mediaDevices.getUserMedia({ video: VIDEO_CONSTRAINTS })
+        if (disposed) return video.getTracks().forEach((t) => t.stop())
+        video.getVideoTracks().forEach((t) => stream.addTrack(t))
+      } catch (e) {
+        toast(`Couldn't turn the camera on: ${e.message}`, 'error')
+        return
+      }
+    }
+    if (!on) stream.getVideoTracks().forEach((t) => (t.stop(), stream.removeTrack(t)))
+    cameraOn = on
+    preview.srcObject = stream
+    camera.classList.toggle('off', !on)
+    setIcon(cameraButton, on ? 'camera' : 'cameraOff', on ? 'Turn camera off' : 'Turn camera on')
+  }
 
   // The notes on the devices in use: problems, calibration, and monitoring.
   function check() {
@@ -162,6 +186,7 @@ export function recordingPanel(ctx) {
     busy = true
     recorder = null
     recordButton.disabled = true
+    cameraButton.disabled = true
     try {
       if (!state.data.tracks.some((t) => t.id === ctx.selectedTrack)) {
         const track = await state.addTrack()
@@ -169,6 +194,7 @@ export function recordingPanel(ctx) {
         ctx.select(track.id, 'only')
       }
       player.stop()
+      if (!cameraOn) await setCamera(true)
       const trackId = ctx.selectedTrack
       // With the loop on, recording goes round it and each time round becomes a version of the track.
       const loop = ctx.loop?.active ? { start: ctx.loop.start, end: ctx.loop.end } : null
@@ -197,7 +223,10 @@ export function recordingPanel(ctx) {
       setIcon(recordButton, 'stop', 'Stop (Space)')
       recordButton.classList.add('on')
     } catch (e) {
-      if (!ctx.recording) recorder?.abort()
+      if (!ctx.recording) {
+        recorder?.abort()
+        cameraButton.disabled = false
+      }
       toast(e.message, 'error')
     } finally {
       busy = false
@@ -231,6 +260,7 @@ export function recordingPanel(ctx) {
     } finally {
       busy = false
       recordButton.disabled = blocked
+      cameraButton.disabled = false
     }
   }
 
@@ -248,7 +278,7 @@ export function recordingPanel(ctx) {
   }
 
   return {
-    camera: h('div.camera', preview, badge, deviceStatus),
+    camera,
     // The device menus, shown in Settings.
     devicePicker: picker.el,
     showProgress,
