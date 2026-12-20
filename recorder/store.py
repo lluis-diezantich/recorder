@@ -304,6 +304,7 @@ class Project:
         data.setdefault('preRollBars', DEFAULT_PRE_ROLL)
         data.setdefault('monitor', dict(DEFAULT_MONITOR))
         data.setdefault('askBeforeDelete', True)
+        data.setdefault('exportLabels', True)
         for track in data['tracks']:
             for take in track['takes']:
                 try:
@@ -390,6 +391,7 @@ class Store:
                     'click': dict(DEFAULT_CLICK),
                     'monitor': dict(DEFAULT_MONITOR),
                     'askBeforeDelete': True,
+                    'exportLabels': True,
                     'tracks': [],
                 }
             )
@@ -485,6 +487,7 @@ class Store:
                 click=click(body.get('click')),
                 monitor=monitor(body.get('monitor', DEFAULT_MONITOR)),
                 askBeforeDelete=boolean(body.get('askBeforeDelete', True), 'ask before deleting'),
+                exportLabels=boolean(body.get('exportLabels', True), 'track names on video'),
                 tracks=self._tracks(project, body.get('tracks')),
             )
             data['revision'] += 1

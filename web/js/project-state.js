@@ -12,6 +12,7 @@ const EDITABLE = [
   'click',
   'monitor',
   'askBeforeDelete',
+  'exportLabels',
   'tracks',
 ]
 

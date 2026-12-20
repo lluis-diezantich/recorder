@@ -116,8 +116,7 @@ export class ExportPanel {
       return
     }
     if (loop && this.onlyLoop.checked) body.range = { start: loop.start, end: loop.end }
-    // Videos always show each track's name.
-    if (kind === 'video') {
+    if (kind === 'video' && project.exportLabels !== false) {
       body.labels = Object.fromEntries(gridTracks(project.tracks).map((t) => [t.id, labelImage(t.name)]))
     }
     this.busy(true)
@@ -142,6 +141,7 @@ export class ExportPanel {
       if (job.state === 'error') throw new Error(job.error)
       this.bar.style.width = '100%'
       const files = job.result.files ?? [job.result]
+      for (const f of files) h('a', { href: f.url, download: f.file }).click()
       this.status.replaceChildren(
         'Done: ',
         ...files.flatMap((f, i) => [i ? ', ' : '', h('a', { href: f.url, download: f.file }, f.file)]),

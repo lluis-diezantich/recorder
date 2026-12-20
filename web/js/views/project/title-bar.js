@@ -173,6 +173,14 @@ export function titleBar(ctx) {
             }),
           ),
           field(
+            'Show names on exported video',
+            h('input', {
+              type: 'checkbox',
+              checked: p.exportLabels ?? true,
+              onchange: (e) => edit((d) => (d.exportLabels = e.target.checked)),
+            }),
+          ),
+          field(
             'Delay fine-tune (ms)',
             h('input', {
               type: 'number',
