@@ -205,7 +205,7 @@ export async function projectView(root, projectId) {
     const end = player.heardPosition()
     player.stop()
     player.seek(previous?.from ?? player.position)
-    timeline.fitIfLonger(Math.max(projectLength(state.data), end))
+    timeline.fit(Math.max(projectLength(state.data), end))
     playButton.disabled = false
     grid.render(state.data)
   }
